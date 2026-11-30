@@ -1,0 +1,707 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="A short story about finding a style that feels like your own."
+    />
+    <title>Style — a story in becoming</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --paper: #f3efe7;
+        --ink: #23211e;
+        --muted: #716c64;
+        --red: #b84731;
+        --soft-orange: #f4d9b8;
+        --line: rgba(35, 33, 30, 0.2);
+        --serif: "Iowan Old Style", "Baskerville", "Palatino Linotype", Georgia, serif;
+        --sans: "Avenir Next", Avenir, "Segoe UI", sans-serif;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 2rem;
+      }
+
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: var(--sans);
+        -webkit-font-smoothing: antialiased;
+      }
+
+      a {
+        color: inherit;
+      }
+
+      .hero {
+        position: relative;
+        display: grid;
+        min-height: 100svh;
+        grid-template-rows: auto 1fr auto;
+        overflow: hidden;
+        padding: clamp(1.25rem, 3vw, 3rem);
+      }
+
+      .hero::before {
+        position: absolute;
+        z-index: 0;
+        top: 16%;
+        right: 12%;
+        width: min(45vw, 39rem);
+        aspect-ratio: 1;
+        border: 1px solid var(--line);
+        border-radius: 50%;
+        content: "";
+      }
+
+      .hero-image {
+        position: absolute;
+        z-index: 0;
+        right: 12%;
+        bottom: 0;
+        height: 112%;
+        width: auto;
+        max-width: none;
+        object-fit: contain;
+        object-position: center bottom;
+        pointer-events: none;
+      }
+
+      .topline,
+      .hero-foot,
+      .hero-title {
+        position: relative;
+        z-index: 1;
+      }
+
+      .topline,
+      .hero-foot {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        font-size: 0.68rem;
+        font-weight: 600;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+      }
+
+      .table-of-contents ul {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        gap: 0.4rem 1rem;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .table-of-contents a {
+        color: var(--muted);
+        text-decoration: none;
+      }
+
+      .table-of-contents a:hover,
+      .table-of-contents a:focus-visible {
+        color: var(--ink);
+        text-decoration: underline;
+        text-underline-offset: 0.35em;
+      }
+
+      .hero-title {
+        align-self: center;
+        margin: -0.07em 0 0 -0.06em;
+        font-family: var(--serif);
+        font-size: clamp(8rem, 28vw, 29rem);
+        font-weight: 400;
+        letter-spacing: -0.105em;
+        line-height: 0.72;
+      }
+
+      .hero-note {
+        position: absolute;
+        z-index: 1;
+        right: 5%;
+        bottom: 23%;
+        width: min(15rem, 30vw);
+        font-family: var(--serif);
+        font-size: clamp(1rem, 1.5vw, 1.35rem);
+        font-style: italic;
+        line-height: 1.35;
+      }
+
+      .scroll-cue {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.8rem;
+        text-decoration: none;
+      }
+
+      .scroll-cue::before {
+        width: 2.8rem;
+        height: 1px;
+        background: currentColor;
+        content: "";
+      }
+
+      .hero-foot span:last-child {
+        color: var(--muted);
+      }
+
+      .story {
+        position: relative;
+        padding: clamp(5rem, 12vw, 12rem) clamp(1.25rem, 9vw, 9rem);
+      }
+
+      .story::before {
+        position: absolute;
+        top: 0;
+        left: clamp(1.25rem, 3vw, 3rem);
+        width: 1px;
+        height: 100%;
+        background: var(--line);
+        content: "";
+      }
+
+      .chapter {
+        display: grid;
+        max-width: 76rem;
+        grid-template-columns: minmax(7rem, 0.55fr) 1.45fr;
+        gap: clamp(2rem, 8vw, 9rem);
+        margin: 0 auto;
+        padding: clamp(3rem, 9vw, 9rem) 0;
+        border-top: 1px solid var(--line);
+      }
+
+      .chapter-label {
+        padding-top: 0.8rem;
+        color: var(--red);
+        font-size: 0.7rem;
+        font-weight: 700;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+      }
+
+      .chapter-copy h2 {
+        max-width: 13ch;
+        margin: 0 0 2rem;
+        font-family: var(--serif);
+        font-size: clamp(3rem, 8vw, 8rem);
+        font-weight: 400;
+        letter-spacing: -0.065em;
+        line-height: 0.95;
+      }
+
+      .chapter-copy p {
+        max-width: 48rem;
+        margin: 0;
+        color: #555149;
+        font-size: clamp(1.05rem, 1.55vw, 1.35rem);
+        line-height: 1.8;
+      }
+
+      .chapter-copy p + p {
+        margin-top: clamp(2rem, 4vw, 3rem);
+      }
+
+      .collection-section {
+        display: grid;
+        min-height: 55svh;
+        align-items: center;
+        padding: clamp(4rem, 9vw, 8rem) clamp(1.25rem, 9vw, 9rem);
+        border-top: 1px solid var(--line);
+      }
+
+      .collection-section-inner {
+        width: 100%;
+        max-width: 76rem;
+        margin: 0 auto;
+      }
+
+      .story-heading {
+        padding-bottom: clamp(2rem, 4vw, 4rem);
+      }
+
+      .collection-section h2,
+      .story-heading h2 {
+        width: fit-content;
+        max-width: 13ch;
+        margin: 0;
+        font-family: var(--serif);
+        font-size: clamp(3.5rem, 10vw, 10rem);
+        font-weight: 400;
+        letter-spacing: -0.105em;
+        line-height: 0.8;
+        padding: 0.04em 0.12em 0.1em;
+        background-color: var(--soft-orange);
+      }
+
+      .collection-section p {
+        margin: 1.5rem 0 0;
+        color: var(--muted);
+        font-size: 0.7rem;
+        font-weight: 600;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+      }
+
+      .essay-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: clamp(1rem, 3vw, 2.5rem);
+        margin-top: clamp(2rem, 4vw, 3rem);
+      }
+
+      .essay-card {
+        display: block;
+        min-width: 0;
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .essay-card img {
+        display: block;
+        width: 100%;
+        aspect-ratio: 4 / 3;
+        object-fit: cover;
+      }
+
+      .essay-card-title {
+        display: block;
+        margin-top: 1rem;
+        font-family: var(--serif);
+        font-size: clamp(1.35rem, 2.5vw, 2.5rem);
+        line-height: 1.1;
+      }
+
+      .essay-card:hover .essay-card-title,
+      .essay-card:focus-visible .essay-card-title {
+        text-decoration: underline;
+        text-underline-offset: 0.2em;
+      }
+
+      .notebook-image {
+        display: block;
+        width: min(100%, 56rem);
+        height: auto;
+        margin: clamp(2rem, 4vw, 4rem) auto 0;
+      }
+
+      .notebook-gallery {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: clamp(0.6rem, 1.5vw, 1.25rem);
+        margin: clamp(1.5rem, 3vw, 2.5rem) 0 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .notebook-gallery img {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+
+      .outro {
+        padding: clamp(4rem, 10vw, 10rem) clamp(1.25rem, 9vw, 9rem);
+      }
+
+      .outro-inner {
+        display: flex;
+        max-width: 76rem;
+        align-items: end;
+        justify-content: space-between;
+        gap: 2rem;
+        margin: 0 auto;
+      }
+
+      .outro h2 {
+        max-width: 16ch;
+        margin: 0;
+        font-family: var(--serif);
+        font-size: clamp(2.5rem, 7vw, 6rem);
+        font-weight: 400;
+        letter-spacing: -0.07em;
+        line-height: 0.88;
+      }
+
+      .outro-citation {
+        font-size: 0.5em;
+        letter-spacing: -0.04em;
+      }
+
+      .back-to-top {
+        flex: 0 0 auto;
+        padding-bottom: 0.4rem;
+        font-size: 0.7rem;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-decoration-thickness: 1px;
+        text-underline-offset: 0.35em;
+        text-transform: uppercase;
+      }
+
+      .reveal {
+        opacity: 0;
+        transform: translateY(2rem);
+        transition: opacity 700ms ease, transform 700ms ease;
+      }
+
+      .reveal.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      @media (max-width: 650px) {
+        .hero {
+          min-height: 92svh;
+        }
+
+        .topline {
+          align-items: flex-start;
+        }
+
+        .table-of-contents ul {
+          align-items: flex-end;
+          flex-direction: column;
+          gap: 0.45rem;
+        }
+
+        .hero::before {
+          top: 24%;
+          right: -14%;
+          width: 75vw;
+        }
+
+        .hero-image {
+          right: -10%;
+          bottom: 0;
+          height: 104%;
+        }
+
+        .hero-title {
+          align-self: start;
+          margin-top: clamp(2rem, 8vh, 5rem);
+          font-size: clamp(7rem, 36vw, 14rem);
+        }
+
+        .hero-note {
+          right: 7%;
+          bottom: 23%;
+          width: 9rem;
+          font-size: 1rem;
+        }
+
+        .hero-foot {
+          align-items: end;
+        }
+
+        .hero-foot span:last-child {
+          max-width: 10rem;
+          text-align: right;
+        }
+
+        .chapter {
+          grid-template-columns: 1fr;
+          gap: 1.8rem;
+          padding: 4rem 0;
+        }
+
+        .chapter-label {
+          padding: 0;
+        }
+
+        .story::before {
+          left: 0.65rem;
+        }
+
+        .outro-inner {
+          align-items: start;
+          flex-direction: column;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+
+        *,
+        *::before,
+        *::after {
+          transition-duration: 0.01ms !important;
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <section class="hero" id="top" aria-labelledby="page-title">
+        <div class="topline">
+          <span>Introduction to Creative Style</span>
+          <nav class="table-of-contents" aria-label="Table of contents">
+            <ul>
+              <li><a href="#essays">Essays</a></li>
+              <li><a href="#fragments">Fragments</a></li>
+              <li><a href="#notebook-entries">Notebook entries</a></li>
+              <li><a href="#letters">Letters</a></li>
+              <li><a href="#other-work">Other work</a></li>
+            </ul>
+          </nav>
+        </div>
+        <img
+          class="hero-image"
+          src="assets/hollywood-person-hq.png"
+          alt="A girl in sunglasses, a pink jacket, and a light dress"
+        />
+        <h1 class="hero-title" id="page-title">Style</h1>
+        <p class="hero-note">Hearth and heart. 
+          And other things too.</p>
+        <div class="hero-foot">
+          <a class="scroll-cue" href="#fragments">Scroll to begin</a>
+          <span>Class Portfolio</span>
+        </div>
+      </section>
+
+      <section class="collection-section" id="essays" aria-labelledby="essays-heading">
+        <div class="collection-section-inner">
+          <h2 id="essays-heading">Essays</h2>
+          <div class="essay-grid">
+            <a class="essay-card" href="annotated.html">
+              <img
+                src="assets/essay-stars.jpg"
+                alt="A starry night sky"
+              />
+              <span class="essay-card-title">Annotated</span>
+            </a>
+            <a class="essay-card" href="father-daughter-dance.html">
+              <img
+                src="assets/essay-dad.jpg"
+                alt="A father and daughter facing each other in winter clothing"
+              />
+              <span class="essay-card-title">Father/Daughter Dance</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="story" id="fragments" aria-label="Fragments">
+        <header class="collection-section-inner story-heading">
+          <h2>Fragments</h2>
+        </header>
+        <article class="chapter reveal">
+          <div class="chapter-label">01 / Hearth Language</div>
+          <div class="chapter-copy">
+            <h2>Nooks</h2>
+            <p>
+              In the Bunk Room, we slept stacked upon and around and between each other’s passive inhales. Tucked into the cabin basement’s cool touch and damp air, we Kelly Kids passed years of nights of hours this way. Mattresses hollowed beneath our little bodies, sunken from repetition rather than from any significant mass weighing them down. The worlds of wonder which we explored each day were siloed into smallness as we slipped into our assigned nooks each eve. Quietness carried ease in The Cave, swaddling us with its dim lamp-light, hinting at hibernation.
+            </p>
+            <p>
+              Corners of that kind can be hard to come by in this wider world of forward-moving freeways, all of it older, faster, wider, bigger. Stuffed city streets and airy country roads intersect in open expanses of overwhelming possibility. The MilesPerHours tick up on the daily drive: flurry past, overwhelm, persist in unrest. An edge creeps into the nook-lessness, sharp in the absence of the kinder curl of a something to hunker within. Even sitting in a corner, one can be surrounded by everything, endlessly open, unwillingly exposed.
+            </p>
+            <p>
+              My cave in the Bunk Room was nestled under Madi’s top bunk, framed by the shakes of her snuggles as she tucked herself in. On the rarest of nights, when a chill took hold, this was the safest place to be. It was there, in the long expanses of the then, when Madi would weave together her stories. The Storyteller’s creation: trapdoors to climb inside, new nooks to curl within. The rise and fall of her incantations matched subtle shifts in The Cave’s air as we breathed in her stories and swallowed them into our hollows.
+            </p>
+            <p>
+              Significantly older, vulnerably open, and occasionally exposed to the incessant forward motions of my days, it is not rare to find myself nook-less right now. Evolutionarily confused by what warrants stress, my fight or flight reflexes have taken up the occasional habit of elevating my heartrate at the 2s and 3s of dawn.
+            </p>
+            <p>
+              At one of these 3:16ams, some time ago, I called The Storyteller. Curling up into the rhythms of her narrations, I found myself familiarly tugged into worlds of unknown wonder. It was easy, as a kid, to stumble into the delusional stupor of a good book’s hypnoticism. The words tethered paracords around our attention, stranding us amid kind faces and brave souls. Now it’s not so easy to be enraptured in the pages, but I discovered in those waking hours that it remains just as natural to be swept into the embrace of Madi’s cadence.
+            </p>
+            <p>
+              I gratefully curved inside each spike of her dialogue and sway of her scenes. In this corner, in her voice, I slept.
+            </p>
+          </div>
+        </article>
+
+        <article class="chapter reveal">
+          <div class="chapter-label">02 / Silence</div>
+          <div class="chapter-copy">
+            <h2>Vibrations.</h2>
+            <p>
+              In rebellious discontent, we tapped our converse against the cold concrete of the auditorium floor. The stage laughed in empty echos, built for the off-est of Broadway, but given nothing to show. No spotlight demanded our attention; gazes flitted, minds raced. The all-dramatically-consuming conversations that poured relentlessly into our teenage ears were outlawed, Quakerly Quiet pleading for our compliance instead. Somewhere in the looming hall, a shifting body sent echoes reverberating. A cough. A sigh. A tock. The loudest of silences, the fastest of minds, the resistance to pause.
+            </p>
+            <p>
+              In another state, on hour almost-37 of 48 hours alone in the woods, I turned sixteen. Watchless, I didn’t know it. Ears full, I didn’t need to. Balsam firs shook with every twitch and flutter of the creatures burying themselves inside. Needles sparkled with sap, bark blistering in the balsam’s smooth gray sheen. I’d just learned to name the trees accompanying me, keeping me in comfort as I lived within these slow minutes of solitude. Eastern white pines stuck up in skinny spikes, their posture regal with rigidity. Red oak grew downward as much as up, paternalistic and steady in its unfettered sprawl. Nothing, no thing, stood still. 
+            </p>
+            <p>
+              The trees and I were nestled in this estuary of Maine’s hardened coast, brutal in its craggy terrain but softened by the rustle of a mammal’s little body hitting bramble. Edges dulled by tides, silence broken by breeze. In this place pulsing with the wear of time, I fell into a new year of my life. Amid an undying evolution of shakes, drips, ripples, and patters, I slipped silently into sixteen. 
+            </p>
+            <p>
+              Indoors, watched, reprimanded, Silent Meeting was an ironic army of disgruntled noise. We fought to fill the void, pulling on every loose string of stimulation to discover what would give. Crumpled gum wrappers slipped between our matching fingernails, notes of boredom scribbled inside. We stuffed homework beneath our plaid uniform kilts, even studying preferred to submission. In our fight against the silence, we vibrated with the unquiet in our minds. 
+            </p>
+          </div>
+        </article>
+
+        <article class="chapter reveal">
+          <div class="chapter-label">03 / In Memory Of</div>
+          <div class="chapter-copy">
+            <h2>Annotated.</h2>
+            <p>
+              Romance-inclined and holding my hands, a man once assured me that my calluses would fade. Soft hands with smooth skin. That could all be mine some day! I’d barely saved my blistered palms from manicured erasure and here was this implication of expunge-ability. When I run my thumb along the fold of my palms, the result of years-of-weeks-of-hours of training is imprinted in rubbery paper spots. There is something to be said for the optics of a callus, the toughness it conveys, the tears and re-retears it took. A marathon of repetition intertwining the highways tracked across my skin. It has become an addiction, this habit of moving and moving and moving. I have constructed billboards on my body, in the wake of my own motor.
+            </p>
+            <p>
+              When she taught me what a “roofie” was, she used it as an adjective. As in: “I was roofied.” That was when I learned someone could snip the cords of memory I’d thought to be wound so securely in my mind. Her recollection of that night was a neon quilt of patches of flashing light, stitched together with the fingerprints on her arms and the spots on her neck. Later, mine was not drugs, just alcohol, not gone, just blurry, sewn together with the threads of a deep pressure in my gut and a blood-stained rawness between my legs. I was glad to have a few red spots too. I liked that I could watch them fade.
+            </p>
+            <p>
+              Two nights ago I got a splinter dramatically longer than the overgrown fingernail I’d use to dig it out. Unhelpfully situated, exactly unignorable, excitingly deep. At some point the inconvenience of minor pain became unhelpfully, laughably, hard to forget. The impression was pressed raw into my skin. If I’d left it in masochistic nostalgia I’d have an infection to heal and a doctor to explain to. Yet I must admit that it was tempting to let the splinter sit. I’d run to an audience of willing, worried listeners. I’d measure the centimeters sitting under my skin and giggle at the minor pain that could elicit such reactions of concern. I’d spin stories of deeper meaning from the piece of wood. No, the piece of lived-on floor. No, the piece of my first apartment which was now literally (if temporarily) inside of me. If I’d been willing to show my bare foot to so many people maybe I would have done so, instead of hiding in a corner and using my own nails to dig and squeeze and cut the thing out. Once gone, the wound healed. Once healed, the memory blurred. Once blurred, the story softened. It can be for-easily-gotten, the pain of something so physically short lived. I like to choose, sometimes, that it is that easy all the time. Maybe when the body has healed, that’ll teach the mind to get on with it and start healing too.
+            </p>
+          </div>
+        </article>
+      </section>
+
+      <section class="collection-section" id="notebook-entries" aria-labelledby="notebook-entries-heading">
+        <div class="collection-section-inner">
+          <h2 id="notebook-entries-heading">Notebook entries</h2>
+          <img
+            class="notebook-image"
+            src="assets/notebook.jpg"
+            alt="An open notebook surrounded by handwritten pages, sketches, and printed notes"
+          />
+          <ul class="notebook-gallery" aria-label="Notebook entry images">
+            <li>
+              <img
+                src="assets/notebook-entry-style-photo.jpg"
+                alt="Notebook entry: Style photo"
+                loading="lazy"
+                decoding="async"
+              />
+            </li>
+            <li>
+              <img
+                src="assets/notebook-entry-agee-deixis.jpg"
+                alt="Notebook entry: Agee deixis"
+                loading="lazy"
+                decoding="async"
+              />
+            </li>
+            <li>
+              <img
+                src="assets/notebook-entry-pinker-reflection.jpg"
+                alt="Notebook entry: Pinker reflection"
+                loading="lazy"
+                decoding="async"
+              />
+            </li>
+            <li>
+              <img
+                src="assets/notebook-entry-essay2-pitch.jpg"
+                alt="Notebook entry: Essay 2 pitch"
+                loading="lazy"
+                decoding="async"
+              />
+            </li>
+            <li>
+              <img
+                src="assets/notebook-entry-concussed.jpg"
+                alt="Notebook entry: Concussed"
+                loading="lazy"
+                decoding="async"
+              />
+            </li>
+            <li>
+              <img
+                src="assets/notebook-entry-flow.jpg"
+                alt="Notebook entry: Flow"
+                loading="lazy"
+                decoding="async"
+              />
+            </li>
+            <li>
+              <img
+                src="assets/notebook-entry-agee-reflection.jpg"
+                alt="Notebook entry: Agee reflection"
+                loading="lazy"
+                decoding="async"
+              />
+            </li>
+            <li>
+              <img
+                src="assets/notebook-entry-essay1-pitch.jpg"
+                alt="Notebook entry: Essay 1 pitch"
+                loading="lazy"
+                decoding="async"
+              />
+            </li>
+            <li>
+              <img
+                src="assets/notebook-entry-pvd-fall.jpg"
+                alt="Notebook entry: PVD fall"
+                loading="lazy"
+                decoding="async"
+              />
+            </li>
+            <li>
+              <img
+                src="assets/notebook-entry-rushed.jpg"
+                alt="Notebook entry: Rushed"
+                loading="lazy"
+                decoding="async"
+              />
+            </li>
+            <li>
+              <img
+                src="assets/notebook-entry-in-media-res.jpg"
+                alt="Notebook entry: In Media Res"
+                loading="lazy"
+                decoding="async"
+              />
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="collection-section" id="letters" aria-labelledby="letters-heading">
+        <div class="collection-section-inner">
+          <h2 id="letters-heading">Letters</h2>
+          <p>Coming soon</p>
+        </div>
+      </section>
+
+      <section class="collection-section" id="other-work" aria-labelledby="other-work-heading">
+        <div class="collection-section-inner">
+          <h2 id="other-work-heading">Other work</h2>
+          <p>Coming soon</p>
+        </div>
+      </section>
+
+      <footer class="outro">
+        <div class="outro-inner">
+          <h2>"Unless I was deeply in earnest about what I was saying, I was simply invoking dangers for myself." 
+            <span class="outro-citation"> Seamus Heaney</span></h2>
+          <a class="back-to-top" href="#top">Back to the top ↑</a>
+        </div>
+      </footer>
+    </main>
+
+    <script>
+      const reveals = document.querySelectorAll(".reveal");
+      const observer = new IntersectionObserver(
+        (entries, currentObserver) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              currentObserver.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.15 }
+      );
+
+      reveals.forEach((element) => observer.observe(element));
+    </script>
+  </body>
+</html>
