@@ -75,6 +75,36 @@
       p + p {
         margin-top: 1.5rem;
       }
+
+      .draft-actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 0.75rem;
+        margin-top: clamp(4rem, 10vw, 8rem);
+        padding-top: 1.5rem;
+        border-top: 1px solid rgba(35, 33, 30, 0.2);
+      }
+
+      .draft-button {
+        display: inline-flex;
+        min-width: 7.5rem;
+        min-height: 3rem;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid var(--ink);
+        color: var(--ink);
+        font-size: 0.7rem;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-decoration: none;
+        text-transform: uppercase;
+      }
+
+      .draft-button:hover,
+      .draft-button:focus-visible {
+        background: var(--ink);
+        color: var(--paper);
+      }
     </style>
   </head>
   <body>
@@ -89,6 +119,10 @@
         <p>
           More writing will be added to this space as the work continues.
         </p>
+        <nav class="draft-actions" aria-label="Annotated essay drafts">
+          <a class="draft-button" href="draft-1.html">Draft 1</a>
+          <a class="draft-button" href="draft-2.html">Draft 2</a>
+        </nav>
       </article>
     </main>
   </body>

@@ -313,6 +313,50 @@
         height: auto;
       }
 
+      .letter-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: clamp(1rem, 3vw, 2.5rem);
+        margin-top: clamp(2rem, 4vw, 3rem);
+      }
+
+      .letter-card,
+      .letter-placeholder {
+        display: block;
+        min-width: 0;
+      }
+
+      .letter-card {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .letter-card img {
+        display: block;
+        width: 100%;
+        height: auto;
+        border: 1px solid var(--line);
+        background: #fff;
+      }
+
+      .letter-card-title {
+        display: block;
+        margin-top: 1rem;
+        font-family: var(--serif);
+        font-size: clamp(1.1rem, 2vw, 1.75rem);
+        line-height: 1.15;
+      }
+
+      .letter-card:hover .letter-card-title,
+      .letter-card:focus-visible .letter-card-title {
+        text-decoration: underline;
+        text-underline-offset: 0.2em;
+      }
+
+      .letter-placeholder {
+        min-height: 100%;
+      }
+
       .outro {
         padding: clamp(4rem, 10vw, 10rem) clamp(1.25rem, 9vw, 9rem);
       }
@@ -660,6 +704,14 @@
                 decoding="async"
               />
             </li>
+            <li>
+              <img
+                src="assets/notebook-entry-scarlet-ibis.jpg"
+                alt="Notebook entry: Scarlet Ibis"
+                loading="lazy"
+                decoding="async"
+              />
+            </li>
           </ul>
         </div>
       </section>
@@ -667,14 +719,80 @@
       <section class="collection-section" id="letters" aria-labelledby="letters-heading">
         <div class="collection-section-inner">
           <h2 id="letters-heading">Letters</h2>
-          <p>Coming soon</p>
+          <div class="letter-grid">
+            <a class="letter-card" href="Letters/ENGL1051C%20Creative%20Style%20(10).pdf" target="_blank" rel="noopener">
+              <img
+                src="assets/letter-previews/engl1051c-creative-style-10.png"
+                alt="Preview of ENGL1051C Creative Style letter"
+                loading="lazy"
+                decoding="async"
+              />
+              <span class="letter-card-title">ENGL1051C Creative Style</span>
+            </a>
+            <a class="letter-card" href="Letters/Essay%201%20Feedback%20-%20Maya%20K.pdf" target="_blank" rel="noopener">
+              <img
+                src="assets/letter-previews/essay-1-feedback-maya-k.png"
+                alt="Preview of Essay 1 Feedback letter"
+                loading="lazy"
+                decoding="async"
+              />
+              <span class="letter-card-title">Essay 1 Feedback</span>
+            </a>
+            <a class="letter-card" href="Letters/Letter%20to%20Maya%20(1).pdf" target="_blank" rel="noopener">
+              <img
+                src="assets/letter-previews/letter-to-maya-1.png"
+                alt="Preview of Letter to Maya (1)"
+                loading="lazy"
+                decoding="async"
+              />
+              <span class="letter-card-title">Letter to Maya (1)</span>
+            </a>
+            <a class="letter-card" href="Letters/Letter%20to%20Maya.pdf" target="_blank" rel="noopener">
+              <img
+                src="assets/letter-previews/letter-to-maya.png"
+                alt="Preview of Letter to Maya"
+                loading="lazy"
+                decoding="async"
+              />
+              <span class="letter-card-title">Letter to Maya</span>
+            </a>
+            <a class="letter-card" href="Letters/%5BENGL%201051C%5D%20Maya%20Letter.pdf" target="_blank" rel="noopener">
+              <img
+                src="assets/letter-previews/engl-1051c-maya-letter.png"
+                alt="Preview of ENGL 1051C Maya Letter"
+                loading="lazy"
+                decoding="async"
+              />
+              <span class="letter-card-title">ENGL 1051C Maya Letter</span>
+            </a>
+            <div class="letter-placeholder" aria-hidden="true"></div>
+          </div>
         </div>
       </section>
 
       <section class="collection-section" id="other-work" aria-labelledby="other-work-heading">
         <div class="collection-section-inner">
           <h2 id="other-work-heading">Other work</h2>
-          <p>Coming soon</p>
+          <div class="essay-grid">
+            <a
+              class="essay-card"
+              href="https://capstone-fall-2026.github.io/Website/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <img src="Jamie.JPG" alt="Jamie" loading="lazy" decoding="async" />
+              <span class="essay-card-title">Independent Study</span>
+            </a>
+            <a class="essay-card" href="final-reflection.html">
+              <img
+                src="baby_writing.jpg"
+                alt="Writing beside a baby"
+                loading="lazy"
+                decoding="async"
+              />
+              <span class="essay-card-title">Final Reflection</span>
+            </a>
+          </div>
         </div>
       </section>
 
