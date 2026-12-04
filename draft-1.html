@@ -90,7 +90,25 @@
       }
 
       article > p + p:not(.draft-label) {
-        margin-top: 1.5rem;
+        margin-top: 3.5rem;
+      }
+
+      .draft-navigation {
+        display: flex;
+        justify-content: flex-end;
+        margin-top: clamp(3rem, 8vw, 6rem);
+        padding-top: 1.5rem;
+        border-top: 1px solid rgba(35, 33, 30, 0.2);
+      }
+
+      .draft-navigation a {
+        color: var(--ink);
+        font-size: 0.7rem;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-decoration-thickness: 1px;
+        text-underline-offset: 0.35em;
+        text-transform: uppercase;
       }
     </style>
   </head>
@@ -222,6 +240,9 @@
           from my body, the other pieces, the half-wholes, will start healing
           into wholeness too.
         </p>
+        <nav class="draft-navigation" aria-label="Essay drafts">
+          <a href="draft-2.html">Read Draft 2 →</a>
+        </nav>
       </article>
     </main>
   </body>

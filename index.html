@@ -221,6 +221,7 @@
         align-items: center;
         padding: clamp(4rem, 9vw, 8rem) clamp(1.25rem, 9vw, 9rem);
         border-top: 1px solid var(--line);
+        scroll-margin-top: 0;
       }
 
       .collection-section-inner {
@@ -315,7 +316,7 @@
 
       .letter-grid {
         display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: clamp(1rem, 3vw, 2.5rem);
         margin-top: clamp(2rem, 4vw, 3rem);
       }
@@ -720,50 +721,50 @@
         <div class="collection-section-inner">
           <h2 id="letters-heading">Letters</h2>
           <div class="letter-grid">
-            <a class="letter-card" href="Letters/ENGL1051C%20Creative%20Style%20(10).pdf" target="_blank" rel="noopener">
-              <img
-                src="assets/letter-previews/engl1051c-creative-style-10.png"
-                alt="Preview of ENGL1051C Creative Style letter"
-                loading="lazy"
-                decoding="async"
-              />
-              <span class="letter-card-title">ENGL1051C Creative Style</span>
-            </a>
-            <a class="letter-card" href="Letters/Essay%201%20Feedback%20-%20Maya%20K.pdf" target="_blank" rel="noopener">
+            <a class="letter-card" href="Letters/From%20Harper%20%28Essay%201%29.pdf" target="_blank" rel="noopener">
               <img
                 src="assets/letter-previews/essay-1-feedback-maya-k.png"
-                alt="Preview of Essay 1 Feedback letter"
+                alt="Preview of From Harper (Essay 1) letter"
                 loading="lazy"
                 decoding="async"
               />
-              <span class="letter-card-title">Essay 1 Feedback</span>
+              <span class="letter-card-title">From Harper (Essay 1)</span>
             </a>
-            <a class="letter-card" href="Letters/Letter%20to%20Maya%20(1).pdf" target="_blank" rel="noopener">
+            <a class="letter-card" href="Letters/From%20Noma%20%28Essay%201%29.pdf" target="_blank" rel="noopener">
               <img
                 src="assets/letter-previews/letter-to-maya-1.png"
-                alt="Preview of Letter to Maya (1)"
+                alt="Preview of From Noma (Essay 1)"
                 loading="lazy"
                 decoding="async"
               />
-              <span class="letter-card-title">Letter to Maya (1)</span>
+              <span class="letter-card-title">From Noma (Essay 1)</span>
             </a>
-            <a class="letter-card" href="Letters/Letter%20to%20Maya.pdf" target="_blank" rel="noopener">
+            <a class="letter-card" href="Letters/From%20Kaylin%20%28Essay%201%29.pdf" target="_blank" rel="noopener">
               <img
                 src="assets/letter-previews/letter-to-maya.png"
-                alt="Preview of Letter to Maya"
+                alt="Preview of From Kaylin (Essay 1)"
                 loading="lazy"
                 decoding="async"
               />
-              <span class="letter-card-title">Letter to Maya</span>
+              <span class="letter-card-title">From Kaylin (Essay 1)</span>
             </a>
-            <a class="letter-card" href="Letters/%5BENGL%201051C%5D%20Maya%20Letter.pdf" target="_blank" rel="noopener">
+            <a class="letter-card" href="Letters/From%20Margaret%20%28Essay%202%29.pdf" target="_blank" rel="noopener">
+              <img
+                src="assets/letter-previews/engl1051c-creative-style-10.png"
+                alt="Preview of From Margaret (Essay 2) letter"
+                loading="lazy"
+                decoding="async"
+              />
+              <span class="letter-card-title">From Margaret (Essay 2)</span>
+            </a>
+            <a class="letter-card" href="Letters/From%20William%20%28Essay%202%29.pdf" target="_blank" rel="noopener">
               <img
                 src="assets/letter-previews/engl-1051c-maya-letter.png"
-                alt="Preview of ENGL 1051C Maya Letter"
+                alt="Preview of From William (Essay 2) letter"
                 loading="lazy"
                 decoding="async"
               />
-              <span class="letter-card-title">ENGL 1051C Maya Letter</span>
+              <span class="letter-card-title">From William (Essay 2)</span>
             </a>
             <div class="letter-placeholder" aria-hidden="true"></div>
           </div>
@@ -806,6 +807,17 @@
     </main>
 
     <script>
+      document.querySelectorAll('.table-of-contents a[href^="#"]').forEach((link) => {
+        link.addEventListener("click", (event) => {
+          const target = document.querySelector(link.hash);
+          if (!target) return;
+
+          event.preventDefault();
+          history.pushState(null, "", link.hash);
+          target.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+      });
+
       const reveals = document.querySelectorAll(".reveal");
       const observer = new IntersectionObserver(
         (entries, currentObserver) => {
